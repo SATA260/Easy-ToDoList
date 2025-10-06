@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 	"go.uber.org/zap"
 	"todolist/config"
 	"todolist/internal/database"
@@ -13,6 +15,17 @@ import (
 	"todolist/pkg/logUtil"
 )
 
+//	@title			ToDo List API
+//	@version		1.0
+//	@description	This is a sample server for a todo list.
+//	@termsOfService	http://swagger.io/terms/
+//	@contact.name	API Support
+//	@contact.url	http://www.swagger.io/support
+//	@contact.email	support@swagger.io
+//	@license.name	Apache 2.0
+//	@license.url	http://www.apache.org/licenses/LICENSE-2.0.html
+//	@host			localhost:8080
+//	@BasePath		/api/v1
 func main() {
 	fmt.Println("starting...")
 	// 初始化配置文件
@@ -32,6 +45,9 @@ func main() {
 	toDoHandler := handler.NewToDoListHandler(toDoService)
 
 	engine := gin.Default()
+
+	// swagger
+	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	// 设置路由
 	v1 := engine.Group("/api/v1")

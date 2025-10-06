@@ -18,6 +18,17 @@ func NewToDoListHandler(toDoService *service.ToDoService) *ToDoListHandler {
 	}
 }
 
+//	@Summary		Create a new todo item
+//	@Description	Add a new todo item to the list
+//	@Tags			todos
+//	@Accept			json
+//	@Produce		json
+//	@Param			todo	body		dto.ToDoAddReq	true	"Todo item to add"
+//	@Success		200		{object}	vo.SuccessResponse
+//	@Failure		400		{object}	vo.ErrorResponse
+//	@Failure		500		{object}	vo.ErrorResponse
+//	@Router			/todos [post]
+//
 // Create 创建待办事项
 func (h *ToDoListHandler) Create(c *gin.Context) {
 	var req dto.ToDoAddReq
@@ -34,6 +45,20 @@ func (h *ToDoListHandler) Create(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
 }
 
+//	@Summary		Update a todo item by ID
+//	@Description	Update a specific todo item by its ID
+//	@Tags			todos
+//	@Accept			json
+//	@Produce		json
+//	@Param			id		path		int					true	"Todo ID"
+//	@Param			todo	body		dto.ToDoUpdateReq	true	"Todo item to update"
+//	@Success		200		{object}	vo.SuccessResponse
+//	@Failure		400		{object}	vo.ErrorResponse
+//	@Failure		401		{object}	vo.ErrorResponse
+//	@Failure		403		{object}	vo.ErrorResponse
+//	@Failure		500		{object}	vo.ErrorResponse
+//	@Router			/todos/{id} [put]
+//
 // UpdateByID 更新待办事项
 func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
 	var req dto.ToDoUpdateReq
@@ -76,6 +101,18 @@ func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
 }
 
+//	@Summary		Delete a todo item by ID
+//	@Description	Delete a specific todo item by its ID
+//	@Tags			todos
+//	@Produce		json
+//	@Param			id	path		int	true	"Todo ID"
+//	@Success		200	{object}	vo.SuccessResponse
+//	@Failure		400	{object}	vo.ErrorResponse
+//	@Failure		401	{object}	vo.ErrorResponse
+//	@Failure		403	{object}	vo.ErrorResponse
+//	@Failure		500	{object}	vo.ErrorResponse
+//	@Router			/todos/{id} [delete]
+//
 // Delete 删除待办事项
 func (h *ToDoListHandler) Delete(c *gin.Context) {
 	idStr := c.Param("id")
@@ -111,6 +148,18 @@ func (h *ToDoListHandler) Delete(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
 }
 
+//	@Summary		Get a todo item by ID
+//	@Description	Get a specific todo item by its ID
+//	@Tags			todos
+//	@Produce		json
+//	@Param			id	path		int	true	"Todo ID"
+//	@Success		200	{object}	vo.ToDoVO
+//	@Failure		400	{object}	vo.ErrorResponse
+//	@Failure		401	{object}	vo.ErrorResponse
+//	@Failure		403	{object}	vo.ErrorResponse
+//	@Failure		500	{object}	vo.ErrorResponse
+//	@Router			/todos/{id} [get]
+//
 // GetByID 获取单个待办事项
 func (h *ToDoListHandler) GetByID(c *gin.Context) {
 	idStr := c.Param("id")
@@ -142,6 +191,15 @@ func (h *ToDoListHandler) GetByID(c *gin.Context) {
 	c.JSON(http.StatusOK, todo)
 }
 
+//	@Summary		List all todo items for a user
+//	@Description	Get a list of all todo items for the authenticated user
+//	@Tags			todos
+//	@Produce		json
+//	@Success		200	{array}		vo.ToDoVO
+//	@Failure		400	{object}	vo.ErrorResponse
+//	@Failure		500	{object}	vo.ErrorResponse
+//	@Router			/todos [get]
+//
 // ListByUser 获取用户的待办事项列表
 func (h *ToDoListHandler) ListByUser(c *gin.Context) {
 	userId, exists := c.Get("user_id")

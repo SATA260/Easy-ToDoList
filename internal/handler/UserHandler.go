@@ -19,6 +19,17 @@ func NewUserHandler(userService *service.UserService) *UserHandler {
 	}
 }
 
+//	@Summary		User login
+//	@Description	Authenticate a user and return a token
+//	@Tags			users
+//	@Accept			json
+//	@Produce		json
+//	@Param			credentials	body		dto.LoginReq	true	"User credentials"
+//	@Success		200			{object}	vo.LoginResponse
+//	@Failure		400			{object}	vo.ErrorResponse
+//	@Failure		401			{object}	vo.ErrorResponse
+//	@Router			/login [post]
+//
 // Login 处理用户登录请求
 func (h *UserHandler) Login(c *gin.Context) {
 	var req dto.LoginReq
@@ -40,6 +51,17 @@ func (h *UserHandler) Login(c *gin.Context) {
 	})
 }
 
+//	@Summary		Register a new user
+//	@Description	Create a new user account
+//	@Tags			users
+//	@Accept			json
+//	@Produce		json
+//	@Param			user	body		dto.RegisterReq	true	"User registration info"
+//	@Success		200		{object}	vo.RegisterResponse
+//	@Failure		400		{object}	vo.ErrorResponse
+//	@Failure		500		{object}	vo.ErrorResponse
+//	@Router			/register [post]
+//
 // Register 处理用户注册请求
 func (h *UserHandler) Register(c *gin.Context) {
 	var req dto.RegisterReq
@@ -60,6 +82,17 @@ func (h *UserHandler) Register(c *gin.Context) {
 	})
 }
 
+//	@Summary		Update user information
+//	@Description	Update the authenticated user's information
+//	@Tags			users
+//	@Accept			json
+//	@Produce		json
+//	@Param			user	body		dto.UpdateUserInfoReq	true	"User info to update"
+//	@Success		200		{object}	vo.UpdateUserResponse
+//	@Failure		400		{object}	vo.ErrorResponse
+//	@Failure		500		{object}	vo.ErrorResponse
+//	@Router			/user [put]
+//
 // UpdateUserInfo 处理更新用户信息的请求
 func (h *UserHandler) UpdateUserInfo(c *gin.Context) {
 	var req dto.UpdateUserInfoReq
