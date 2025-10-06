@@ -122,89 +122,7 @@ info:
   title: ToDo List API
   version: "1.0"
 paths:
-  /login:
-    post:
-      consumes:
-      - application/json
-      description: Authenticate a user and return a token
-      parameters:
-      - description: User credentials
-        in: body
-        name: credentials
-        required: true
-        schema:
-          $ref: '#/definitions/dto.LoginReq'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/vo.LoginResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/vo.ErrorResponse'
-        "401":
-          description: Unauthorized
-          schema:
-            $ref: '#/definitions/vo.ErrorResponse'
-      summary: User login
-      tags:
-      - users
-  /register:
-    post:
-      consumes:
-      - application/json
-      description: Create a new user account
-      parameters:
-      - description: User registration info
-        in: body
-        name: user
-        required: true
-        schema:
-          $ref: '#/definitions/dto.RegisterReq'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/vo.RegisterResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/vo.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/vo.ErrorResponse'
-      summary: Register a new user
-      tags:
-      - users
-  /todos:
-    get:
-      description: Get a list of all todo items for the authenticated user
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            items:
-              $ref: '#/definitions/vo.ToDoVO'
-            type: array
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/vo.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/vo.ErrorResponse'
-      summary: List all todo items for a user
-      tags:
-      - todos
+  /todos/add:
     post:
       consumes:
       - application/json
@@ -234,7 +152,7 @@ paths:
       summary: Create a new todo item
       tags:
       - todos
-  /todos/{id}:
+  /todos/delete/{id}:
     delete:
       description: Delete a specific todo item by its ID
       parameters:
@@ -269,6 +187,7 @@ paths:
       summary: Delete a todo item by ID
       tags:
       - todos
+  /todos/get/{id}:
     get:
       description: Get a specific todo item by its ID
       parameters:
@@ -303,6 +222,30 @@ paths:
       summary: Get a todo item by ID
       tags:
       - todos
+  /todos/list:
+    get:
+      description: Get a list of all todo items for the authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/vo.ToDoVO'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/vo.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/vo.ErrorResponse'
+      summary: List all todo items for a user
+      tags:
+      - todos
+  /todos/update/{id}:
     put:
       consumes:
       - application/json
@@ -345,7 +288,67 @@ paths:
       summary: Update a todo item by ID
       tags:
       - todos
-  /user:
+  /user/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate a user and return a token
+      parameters:
+      - description: User credentials
+        in: body
+        name: credentials
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vo.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/vo.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/vo.ErrorResponse'
+      summary: User login
+      tags:
+      - users
+  /user/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account
+      parameters:
+      - description: User registration info
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RegisterReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vo.RegisterResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/vo.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/vo.ErrorResponse'
+      summary: Register a new user
+      tags:
+      - users
+  /user/update:
     put:
       consumes:
       - application/json

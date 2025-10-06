@@ -1,6 +1,6 @@
 package dto
 
 type LoginReq struct {
-	Account  string `json:"name"`
+	Account  string `json:"account"`
 	Password string `json:"password"`
 }

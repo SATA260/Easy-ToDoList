@@ -27,7 +27,7 @@ func NewToDoListHandler(toDoService *service.ToDoService) *ToDoListHandler {
 //	@Success		200		{object}	vo.SuccessResponse
 //	@Failure		400		{object}	vo.ErrorResponse
 //	@Failure		500		{object}	vo.ErrorResponse
-//	@Router			/todos [post]
+//	@Router			/todos/add [post]
 //
 // Create 创建待办事项
 func (h *ToDoListHandler) Create(c *gin.Context) {
@@ -57,7 +57,7 @@ func (h *ToDoListHandler) Create(c *gin.Context) {
 //	@Failure		401		{object}	vo.ErrorResponse
 //	@Failure		403		{object}	vo.ErrorResponse
 //	@Failure		500		{object}	vo.ErrorResponse
-//	@Router			/todos/{id} [put]
+//	@Router			/todos/update/{id} [put]
 //
 // UpdateByID 更新待办事项
 func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
@@ -67,14 +67,6 @@ func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
 		return
 	}
 
-	idStr := c.Param("id")
-	id, err := strconv.ParseUint(idStr, 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid id"})
-		return
-	}
-	req.ID = uint(id)
-
 	// 从认证信息中获取用户ID
 	userId, exists := c.Get("user_id")
 	if !exists {
@@ -83,7 +75,7 @@ func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
 	}
 
 	// 检查待办事项是否属于当前用户
-	todo, err := h.toDoService.GetByID(uint(id))
+	todo, err := h.toDoService.GetByID(req.ID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -111,7 +103,7 @@ func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
 //	@Failure		401	{object}	vo.ErrorResponse
 //	@Failure		403	{object}	vo.ErrorResponse
 //	@Failure		500	{object}	vo.ErrorResponse
-//	@Router			/todos/{id} [delete]
+//	@Router			/todos/delete/{id} [delete]
 //
 // Delete 删除待办事项
 func (h *ToDoListHandler) Delete(c *gin.Context) {
@@ -158,7 +150,7 @@ func (h *ToDoListHandler) Delete(c *gin.Context) {
 //	@Failure		401	{object}	vo.ErrorResponse
 //	@Failure		403	{object}	vo.ErrorResponse
 //	@Failure		500	{object}	vo.ErrorResponse
-//	@Router			/todos/{id} [get]
+//	@Router			/todos/get/{id} [get]
 //
 // GetByID 获取单个待办事项
 func (h *ToDoListHandler) GetByID(c *gin.Context) {
@@ -198,7 +190,7 @@ func (h *ToDoListHandler) GetByID(c *gin.Context) {
 //	@Success		200	{array}		vo.ToDoVO
 //	@Failure		400	{object}	vo.ErrorResponse
 //	@Failure		500	{object}	vo.ErrorResponse
-//	@Router			/todos [get]
+//	@Router			/todos/list [get]
 //
 // ListByUser 获取用户的待办事项列表
 func (h *ToDoListHandler) ListByUser(c *gin.Context) {

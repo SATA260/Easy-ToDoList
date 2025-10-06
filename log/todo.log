@@ -5,3 +5,9 @@
 2025-10-06T15:19:59.863+0800	info	/mnt/f/todolist/cmd/v1/main.go:20	配置文件、日志、数据库初始化完成	{"application": "chat-room"}
 2025-10-06T15:26:16.873+0800	info	/mnt/f/todolist/pkg/logUtil/Logger.go:92	Logger init success	{"application": "todolist"}
 2025-10-06T15:26:16.968+0800	info	/mnt/f/todolist/cmd/v1/main.go:20	配置文件、日志、数据库初始化完成	{"application": "todolist"}
+2025-10-06T22:51:34.909+0800	info	/mnt/f/todolist/pkg/logUtil/Logger.go:92	Logger init success	{"application": "todolist"}
+2025-10-06T22:51:34.987+0800	info	/mnt/f/todolist/cmd/v1/main.go:37	配置文件、日志、数据库初始化完成	{"application": "todolist"}
+2025-10-06T22:51:34.988+0800	info	/mnt/f/todolist/cmd/v1/main.go:81	服务启动于	{"application": "todolist", "port": "8848"}
+2025-10-06T23:02:12.339+0800	info	/mnt/f/todolist/pkg/logUtil/Logger.go:92	Logger init success	{"application": "todolist"}
+2025-10-06T23:02:12.370+0800	info	/mnt/f/todolist/cmd/v1/main.go:37	配置文件、日志、数据库初始化完成	{"application": "todolist"}
+2025-10-06T23:02:12.371+0800	info	/mnt/f/todolist/cmd/v1/main.go:81	服务启动于	{"application": "todolist", "port": "8848"}

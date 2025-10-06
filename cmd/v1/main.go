@@ -15,17 +15,17 @@ import (
 	"todolist/pkg/logUtil"
 )
 
-//	@title			ToDo List API
-//	@version		1.0
-//	@description	This is a sample server for a todo list.
-//	@termsOfService	http://swagger.io/terms/
-//	@contact.name	API Support
-//	@contact.url	http://www.swagger.io/support
-//	@contact.email	support@swagger.io
-//	@license.name	Apache 2.0
-//	@license.url	http://www.apache.org/licenses/LICENSE-2.0.html
-//	@host			localhost:8080
-//	@BasePath		/api/v1
+// @title			ToDo List API
+// @version		1.0
+// @description	This is a sample server for a todo list.
+// @termsOfService	http://swagger.io/terms/
+// @contact.name	API Support
+// @contact.url	http://www.swagger.io/support
+// @contact.email	support@swagger.io
+// @license.name	Apache 2.0
+// @license.url	http://www.apache.org/licenses/LICENSE-2.0.html
+// @host			localhost:8080
+// @BasePath		/api/v1
 func main() {
 	fmt.Println("starting...")
 	// 初始化配置文件
@@ -57,15 +57,15 @@ func main() {
 		v1.POST("/user/login", userHandler.Login)
 
 		// 需要认证的路由组
-		authed := v1.Group("/todos")
+		authed := v1.Group("/")
 		authed.Use(middleware.JWTAuthMiddleware())
 		{
 			// 待办事项路由
-			authed.GET("/list", toDoHandler.ListByUser)
-			authed.POST("/add", toDoHandler.Create)
-			authed.GET("/get/:id", toDoHandler.GetByID)
-			authed.PUT("/update/:id", toDoHandler.UpdateByID)
-			authed.DELETE("/delete/:id", toDoHandler.Delete)
+			authed.GET("/todos/list", toDoHandler.ListByUser)
+			authed.POST("/todos/add", toDoHandler.Create)
+			authed.GET("/todos/get/:id", toDoHandler.GetByID)
+			authed.PUT("/todos/update/:id", toDoHandler.UpdateByID)
+			authed.DELETE("/todos/delete/:id", toDoHandler.Delete)
 
 			// 更新用户信息
 			authed.PUT("/user/update", userHandler.UpdateUserInfo)

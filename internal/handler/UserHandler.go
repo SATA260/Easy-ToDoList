@@ -28,7 +28,7 @@ func NewUserHandler(userService *service.UserService) *UserHandler {
 //	@Success		200			{object}	vo.LoginResponse
 //	@Failure		400			{object}	vo.ErrorResponse
 //	@Failure		401			{object}	vo.ErrorResponse
-//	@Router			/login [post]
+//	@Router			/user/login [post]
 //
 // Login 处理用户登录请求
 func (h *UserHandler) Login(c *gin.Context) {
@@ -60,7 +60,7 @@ func (h *UserHandler) Login(c *gin.Context) {
 //	@Success		200		{object}	vo.RegisterResponse
 //	@Failure		400		{object}	vo.ErrorResponse
 //	@Failure		500		{object}	vo.ErrorResponse
-//	@Router			/register [post]
+//	@Router			/user/register [post]
 //
 // Register 处理用户注册请求
 func (h *UserHandler) Register(c *gin.Context) {
@@ -91,7 +91,7 @@ func (h *UserHandler) Register(c *gin.Context) {
 //	@Success		200		{object}	vo.UpdateUserResponse
 //	@Failure		400		{object}	vo.ErrorResponse
 //	@Failure		500		{object}	vo.ErrorResponse
-//	@Router			/user [put]
+//	@Router			/user/update [put]
 //
 // UpdateUserInfo 处理更新用户信息的请求
 func (h *UserHandler) UpdateUserInfo(c *gin.Context) {
