@@ -37,7 +37,13 @@ func (h *ToDoListHandler) Create(c *gin.Context) {
 		return
 	}
 
-	if err := h.toDoService.Create(req); err != nil {
+	userId, exists := c.Get("user_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "用户未登录"})
+		return
+	}
+
+	if err := h.toDoService.Create(req, userId.(uint)); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
@@ -50,7 +56,7 @@ func (h *ToDoListHandler) Create(c *gin.Context) {
 //	@Tags			todos
 //	@Accept			json
 //	@Produce		json
-//	@Param			id		path		int					true	"Todo ID"
+//	@Param			id		path		int				true	"Todo ID"
 //	@Param			todo	body		dto.ToDoUpdateReq	true	"Todo item to update"
 //	@Success		200		{object}	vo.SuccessResponse
 //	@Failure		400		{object}	vo.ErrorResponse
@@ -61,6 +67,13 @@ func (h *ToDoListHandler) Create(c *gin.Context) {
 //
 // UpdateByID 更新待办事项
 func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
+	idStr := c.Param("id")
+	id, err := strconv.ParseUint(idStr, 10, 32)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid id"})
+		return
+	}
+
 	var req dto.ToDoUpdateReq
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -75,7 +88,7 @@ func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
 	}
 
 	// 检查待办事项是否属于当前用户
-	todo, err := h.toDoService.GetByID(req.ID)
+	todo, err := h.toDoService.GetByID(uint(id))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -85,7 +98,7 @@ func (h *ToDoListHandler) UpdateByID(c *gin.Context) {
 		return
 	}
 
-	if err := h.toDoService.UpdateByID(req); err != nil {
+	if err := h.toDoService.UpdateByID(req, uint(id)); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}

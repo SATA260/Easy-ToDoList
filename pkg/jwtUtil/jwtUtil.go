@@ -21,16 +21,13 @@ func GenerateToken(id string, expireTime time.Duration, secret string) (string, 
 
 func ParseToken(tokenString string, secret string) (string, error) {
 	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (any, error) {
-		return secret, nil
+		return []byte(secret), nil
 	})
 	if err != nil {
 		return "", err
 	}
 
 	if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
-		if exp := claims["exp"].(float64); int64(exp) < time.Now().Unix() {
-			return "", jwt.ErrTokenExpired
-		}
 		return claims["id"].(string), nil
 	}
 

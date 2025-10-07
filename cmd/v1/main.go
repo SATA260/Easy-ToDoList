@@ -3,14 +3,12 @@ package main
 import (
 	"fmt"
 	"github.com/gin-gonic/gin"
-	swaggerFiles "github.com/swaggo/files"
-	ginSwagger "github.com/swaggo/gin-swagger"
 	"go.uber.org/zap"
 	"todolist/config"
 	"todolist/internal/database"
 	"todolist/internal/handler"
-	"todolist/internal/middleware"
 	"todolist/internal/repository"
+	"todolist/internal/router"
 	"todolist/internal/service"
 	"todolist/pkg/logUtil"
 )
@@ -46,31 +44,8 @@ func main() {
 
 	engine := gin.Default()
 
-	// swagger
-	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
-
 	// 设置路由
-	v1 := engine.Group("/api/v1")
-	{
-		// 用户注册和登录路由
-		v1.POST("/user/register", userHandler.Register)
-		v1.POST("/user/login", userHandler.Login)
-
-		// 需要认证的路由组
-		authed := v1.Group("/")
-		authed.Use(middleware.JWTAuthMiddleware())
-		{
-			// 待办事项路由
-			authed.GET("/todos/list", toDoHandler.ListByUser)
-			authed.POST("/todos/add", toDoHandler.Create)
-			authed.GET("/todos/get/:id", toDoHandler.GetByID)
-			authed.PUT("/todos/update/:id", toDoHandler.UpdateByID)
-			authed.DELETE("/todos/delete/:id", toDoHandler.Delete)
-
-			// 更新用户信息
-			authed.PUT("/user/update", userHandler.UpdateUserInfo)
-		}
-	}
+	router.SetupRouter(engine, userHandler, toDoHandler)
 
 	// 从配置中获取服务端口
 	serverPort := config.Get().Server.Port

@@ -17,25 +17,25 @@ func NewToDoService(toDoRepository *repository.ToDoRepository) *ToDoService {
 	}
 }
 
-func (s *ToDoService) Create(req dto.ToDoAddReq) error {
+func (s *ToDoService) Create(req dto.ToDoAddReq, userId uint) error {
 	toDo := &model.ToDo{
 		Title:       req.Title,
 		Description: req.Description,
 		Status:      0,
 		EndTime:     req.EndTime,
-		UserId:      req.UserId,
+		UserId:      userId,
 	}
 	return s.toDoRepository.Create(toDo)
 }
 
-func (s *ToDoService) UpdateByID(req dto.ToDoUpdateReq) error {
+func (s *ToDoService) UpdateByID(req dto.ToDoUpdateReq, id uint) error {
 	toDo := &model.ToDo{
 		Title:       req.Title,
 		Description: req.Description,
 		Status:      req.Status,
 		EndTime:     req.EndTime,
 	}
-	return s.toDoRepository.UpdateById(toDo, req.ID)
+	return s.toDoRepository.UpdateById(toDo, id)
 }
 
 func (s *ToDoService) Delete(id uint) error {

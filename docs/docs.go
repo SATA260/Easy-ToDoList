@@ -419,7 +419,7 @@ const docTemplate = `{
         "dto.LoginReq": {
             "type": "object",
             "properties": {
-                "name": {
+                "account": {
                     "type": "string"
                 },
                 "password": {
@@ -452,9 +452,6 @@ const docTemplate = `{
                 },
                 "title": {
                     "type": "string"
-                },
-                "user_id": {
-                    "type": "integer"
                 }
             }
         },
@@ -467,9 +464,6 @@ const docTemplate = `{
                 "end_time": {
                     "type": "string"
                 },
-                "id": {
-                    "type": "integer"
-                },
                 "status": {
                     "type": "integer"
                 },
@@ -481,9 +475,6 @@ const docTemplate = `{
         "dto.UpdateUserInfoReq": {
             "type": "object",
             "properties": {
-                "account": {
-                    "type": "string"
-                },
                 "name": {
                     "type": "string"
                 },

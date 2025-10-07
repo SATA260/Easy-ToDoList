@@ -2,10 +2,13 @@ package middleware
 
 import (
 	"github.com/gin-gonic/gin"
+	"go.uber.org/zap"
 	"net/http"
+	"strconv"
 	"strings"
 	"todolist/config"
 	"todolist/pkg/jwtUtil"
+	"todolist/pkg/logUtil"
 )
 
 // JWT 认证中间件
@@ -39,11 +42,21 @@ func JWTAuthMiddleware() gin.HandlerFunc {
 				"code": http.StatusUnauthorized,
 				"msg":  "无效的Token",
 			})
-			c.Abort()
+			logUtil.Logger.Info("无效的Token: %v", zap.Error(err))
 			return
 		}
 
-		c.Set("user_id", userId)
+		logUtil.Logger.Info("用户已通过JWT认证, 用户ID: " + userId)
+		idUint, err := strconv.ParseUint(userId, 10, 64)
+		if err != nil {
+			c.JSON(http.StatusUnauthorized, gin.H{
+				"code": http.StatusUnauthorized,
+				"msg":  "无效的Token",
+			})
+			return
+		}
+		c.Set("user_id", uint(idUint))
+
 		c.Next()
 	}
 }

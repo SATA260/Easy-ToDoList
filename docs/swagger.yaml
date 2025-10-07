@@ -2,7 +2,7 @@ basePath: /api/v1
 definitions:
   dto.LoginReq:
     properties:
-      name:
+      account:
         type: string
       password:
         type: string
@@ -24,8 +24,6 @@ definitions:
         type: string
       title:
         type: string
-      user_id:
-        type: integer
     type: object
   dto.ToDoUpdateReq:
     properties:
@@ -33,8 +31,6 @@ definitions:
         type: string
       end_time:
         type: string
-      id:
-        type: integer
       status:
         type: integer
       title:
@@ -42,8 +38,6 @@ definitions:
     type: object
   dto.UpdateUserInfoReq:
     properties:
-      account:
-        type: string
       name:
         type: string
       password:

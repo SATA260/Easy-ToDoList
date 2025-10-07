@@ -38,7 +38,7 @@ func (s *UserService) Login(req *dto.LoginReq) (*vo.UserVO, string, error) {
 	}
 
 	// 生成token
-	token, err := jwtUtil.GenerateToken(strconv.FormatUint(uint64(user.ID), 10), time.Duration(config.Get().Jwt.Expire), config.Get().Jwt.SecretKey)
+	token, err := jwtUtil.GenerateToken(strconv.FormatUint(uint64(user.ID), 10), time.Duration(config.Get().Jwt.Expire)*time.Second, config.Get().Jwt.SecretKey)
 	if err != nil {
 		return nil, "", err
 	}
@@ -71,16 +71,24 @@ func (s *UserService) Register(req *dto.RegisterReq) (*vo.UserVO, error) {
 	return userVO, nil
 }
 
-func (s *UserService) UpdateUserInfo(req *dto.UpdateUserInfoReq) (*vo.UserVO, error) {
-	_, err := s.userRepository.GetByAccount(req.Account)
+func (s *UserService) UpdateUserInfo(req *dto.UpdateUserInfoReq, id uint) (*vo.UserVO, error) {
+	userOld, err := s.userRepository.GetByID(id)
 	if err != nil {
 		return nil, errors.New("用户不存在")
 	}
 
 	user := &model.User{
 		Name:     req.Name,
-		Account:  req.Account,
+		Account:  userOld.Account,
 		Password: req.Password,
+	}
+	user.ID = id
+
+	if req.Name == "" {
+		user.Name = userOld.Name
+	}
+	if req.Password == "" {
+		user.Password = userOld.Password
 	}
 
 	err = s.userRepository.Update(user)
